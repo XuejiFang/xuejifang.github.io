@@ -157,7 +157,11 @@ export async function updatePageViews({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/analytics.readonly'] });
+  const rawCreds = (process.env.GA4_SERVICE_ACCOUNT_JSON || process.env.GA4_CREDENTIALS_JSON || '').trim();
+  const auth = new GoogleAuth({
+    ...(rawCreds ? { credentials: JSON.parse(rawCreds) } : {}),
+    scopes: ['https://www.googleapis.com/auth/analytics.readonly']
+  });
   updatePageViews({ propertyId: process.env.GA4_PROPERTY_ID, auth, output: OUTPUT, geoOutput: GEO_OUTPUT })
     .then(result => console.log(`Updated page views (${result.views}) & visitor geo distribution through ${result.through}`))
     .catch(error => {

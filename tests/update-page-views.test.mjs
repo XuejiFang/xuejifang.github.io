@@ -49,17 +49,29 @@ test('geo distribution maps known cities and falls back to country centroids', (
         {
           dimensionValues: [{ value: 'US' }, { value: 'United States' }, { value: 'San Francisco' }],
           metricValues: [{ value: '30' }, { value: '18' }]
+        },
+        {
+          dimensionValues: [{ value: 'SG' }, { value: 'Singapore' }, { value: 'Singapore' }],
+          metricValues: [{ value: '20' }, { value: '12' }]
+        },
+        {
+          dimensionValues: [{ value: 'SG' }, { value: 'Singapore' }, { value: '(not set)' }],
+          metricValues: [{ value: '5' }, { value: '3' }]
         }
       ]
     },
     '2026-12-12'
   );
   assert.equal(geo.through, '2026-12-12');
-  assert.equal(geo.totalCountries, 2);
+  assert.equal(geo.totalCountries, 3);
   assert.equal(geo.countries[0].countryId, 'CN');
   assert.equal(geo.countries[0].views, 65);
   assert.equal(geo.locations[0].label, 'Hangzhou, China');
   assert.deepEqual([geo.locations[0].lat, geo.locations[0].lon], [30.27, 120.15]);
+  const sgLocs = geo.locations.filter(loc => loc.countryId === 'SG');
+  assert.equal(sgLocs.length, 1);
+  assert.equal(sgLocs[0].label, 'Singapore');
+  assert.equal(sgLocs[0].views, 25);
 });
 
 test('writes aggregate count and optional geo distribution JSON', async () => {

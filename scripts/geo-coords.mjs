@@ -23,9 +23,21 @@ export const CITY_COORDS = {
   'chongqing|CN': [29.56, 106.55], 'suzhou|CN': [31.30, 120.59], 'ningbo|CN': [29.87, 121.54],
   'xiamen|CN': [24.48, 118.09], 'harbin|CN': [45.80, 126.53], 'changsha|CN': [28.23, 112.94],
   'jinan|CN': [36.65, 117.12], 'qingdao|CN': [36.07, 120.38], 'dalian|CN': [38.91, 121.61],
+  'zhengzhou|CN': [34.75, 113.62], 'fuzhou|CN': [26.07, 119.30], 'dongguan|CN': [23.02, 113.75],
+  'foshan|CN': [23.02, 113.12], 'wuxi|CN': [31.49, 120.31], 'changzhou|CN': [31.81, 119.97],
+  'kunming|CN': [25.04, 102.71], 'nanning|CN': [22.82, 108.37], 'guiyang|CN': [26.65, 106.63],
+  'taiyuan|CN': [37.87, 112.55], 'shenyang|CN': [41.80, 123.43], 'changchun|CN': [43.82, 125.32],
+  'shijiazhuang|CN': [38.04, 114.51], 'nanchang|CN': [28.68, 115.86], 'lanzhou|CN': [36.06, 103.83],
+  'zhuhai|CN': [22.27, 113.58], 'wenzhou|CN': [28.00, 120.70], 'jiaxing|CN': [30.75, 120.76],
+  'shaoxing|CN': [30.00, 120.59], 'xuzhou|CN': [34.20, 117.28], 'nantong|CN': [31.98, 120.89],
+  'yantai|CN': [37.46, 121.45], 'urumqi|CN': [43.83, 87.62], 'haikou|CN': [20.04, 110.20],
   'hong kong|HK': [22.32, 114.17], 'taipei|TW': [25.03, 121.57], 'hsinchu|TW': [24.81, 120.97],
+  'taichung|TW': [24.15, 120.67], 'tainan|TW': [22.99, 120.21], 'kaohsiung|TW': [22.63, 120.30],
   'singapore|SG': [1.35, 103.82], 'tokyo|JP': [35.68, 139.69], 'osaka|JP': [34.69, 135.50],
-  'kyoto|JP': [35.01, 135.77], 'seoul|KR': [37.57, 126.98], 'daejeon|KR': [36.35, 127.38],
+  'kyoto|JP': [35.01, 135.77], 'yokohama|JP': [35.44, 139.64], 'nagoya|JP': [35.18, 136.91],
+  'fukuoka|JP': [33.59, 130.40], 'sapporo|JP': [43.06, 141.35], 'sendai|JP': [38.27, 140.87],
+  'tsukuba|JP': [36.08, 140.08], 'bangkok|TH': [13.76, 100.50], 'kuala lumpur|MY': [3.14, 101.69],
+  'seoul|KR': [37.57, 126.98], 'daejeon|KR': [36.35, 127.38],
   'san francisco|US': [37.77, -122.42], 'san jose|US': [37.34, -121.89], 'palo alto|US': [37.44, -122.14],
   'mountain view|US': [37.39, -122.08], 'sunnyvale|US': [37.37, -122.04], 'santa clara|US': [37.35, -121.95],
   'berkeley|US': [37.87, -122.27], 'los angeles|US': [34.05, -118.24], 'san diego|US': [32.72, -117.16],
@@ -59,8 +71,9 @@ export function resolveGeoPoint(countryIdRaw, countryRaw, cityRaw) {
   const country = String(countryRaw || '').trim();
   const city = String(cityRaw || '').trim();
   const validCity = city && city !== '(not set)' && city.toLowerCase() !== 'not set';
+  const sameAsCountry = validCity && country && city.toLowerCase() === country.toLowerCase();
 
-  if (validCity && countryId) {
+  if (validCity && !sameAsCountry && countryId) {
     const key = `${city.toLowerCase()}|${countryId}`;
     if (CITY_COORDS[key]) {
       const [lat, lon] = CITY_COORDS[key];
