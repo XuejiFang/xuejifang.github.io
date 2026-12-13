@@ -2,7 +2,8 @@ name: Update homepage views
 
 on:
   schedule:
-    - cron: '17 9 * * *'
+    # 00:23 UTC = 08:23 Asia/Shanghai; off-hour minute avoids GitHub top-of-hour queue congestion
+    - cron: '23 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,15 +28,16 @@ jobs:
       - uses: google-github-actions/auth@v3
         with:
           credentials_json: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
-      - name: Read GA4 homepage views
+      - name: Read GA4 homepage views and visitor geo distribution
         env:
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
         run: node scripts/update-page-views.mjs
-      - name: Publish aggregate count
+      - name: Publish aggregate count and geo distribution
         run: |
-          git add data/page-views.json
+          git add data/page-views.json data/visitor-geo.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update homepage view count"
+          git commit -m "chore: update homepage view count and visitor geo data"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
           git push

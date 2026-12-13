@@ -236,25 +236,293 @@
       </section>
 
       <footer>
-        <p id="homepage-view-count" hidden></p>
-        <p>Stolen from <a href="https://jonbarron.info/">Jon Barron</a>. Big thanks!</p>
+        <div class="footer-bar">
+          <button
+            type="button"
+            id="homepage-view-trigger"
+            class="visitor-trigger"
+            aria-expanded="false"
+            aria-controls="visitor-map-drawer"
+            title="Click to toggle global visitor map"
+            hidden
+          >
+            <svg class="visitor-trigger-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25"></circle>
+              <ellipse cx="8" cy="8" rx="2.9" ry="6.25"></ellipse>
+              <line x1="1.9" y1="8" x2="14.1" y2="8"></line>
+            </svg>
+            <span><span id="homepage-view-num" class="visitor-trigger-num"></span> page views</span>
+            <svg class="visitor-trigger-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2.5 4.5 6 8 9.5 4.5"></polyline>
+            </svg>
+          </button>
+          <p class="footer-credit">Stolen from <a href="https://jonbarron.info/">Jon Barron</a>. Big thanks!</p>
+        </div>
+
+        <div id="visitor-map-drawer" class="visitor-map-drawer" hidden>
+          <div class="visitor-map-top">
+            <div class="visitor-map-heading">
+              <span class="visitor-map-title">Global Visitor Distribution</span>
+              <span id="visitor-map-sub" class="visitor-map-sub"></span>
+              <span id="visitor-map-sample" class="visitor-map-sample" hidden>Sample Data (Local Preview)</span>
+            </div>
+            <div class="visitor-map-meta">
+              <span id="visitor-map-stats" class="visitor-map-stat"></span>
+              <button type="button" id="visitor-map-close" class="visitor-map-close" aria-label="Close visitor map">&times;</button>
+            </div>
+          </div>
+          <div id="visitor-map-stage" class="visitor-map-stage">
+            <svg id="visitor-map-svg" class="visitor-map-svg" viewBox="0 16 720 288" role="img" aria-label="World visitor distribution map"></svg>
+            <div id="visitor-map-tooltip" class="visitor-map-tooltip" hidden></div>
+          </div>
+          <div id="visitor-map-countries" class="visitor-breakdown"></div>
+        </div>
       </footer>
     </main>
     <script>
-      if (location.hostname === 'xuejifang.github.io') {
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const autoOpen = params.get('map') === '1' || location.hash === '#map';
+        const isLocalDev = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        const isLiveHost = location.hostname === 'xuejifang.github.io' || isLocalDev;
+        if (!isLiveHost) return;
+
+        const trigger = document.getElementById('homepage-view-trigger');
+        const numEl = document.getElementById('homepage-view-num');
+        const drawer = document.getElementById('visitor-map-drawer');
+        const closeBtn = document.getElementById('visitor-map-close');
+        let mapLoaded = false;
+        let cachedViews = 0;
+        let cachedThrough = '';
+        let usingSample = false;
+
+        const SAMPLE_GEO = {
+          through: '2026-12-12',
+          totalCountries: 8,
+          countries: [
+            { countryId: 'CN', country: 'China', views: 680 },
+            { countryId: 'US', country: 'United States', views: 390 },
+            { countryId: 'SG', country: 'Singapore', views: 95 },
+            { countryId: 'GB', country: 'United Kingdom', views: 54 },
+            { countryId: 'JP', country: 'Japan', views: 38 },
+            { countryId: 'CH', country: 'Switzerland', views: 27 }
+          ],
+          locations: [
+            { label: 'Beijing, China', countryId: 'CN', lat: 39.90, lon: 116.41, views: 310 },
+            { label: 'Hangzhou, China', countryId: 'CN', lat: 30.27, lon: 120.15, views: 245 },
+            { label: 'Shanghai, China', countryId: 'CN', lat: 31.23, lon: 121.47, views: 125 },
+            { label: 'San Francisco, United States', countryId: 'US', lat: 37.77, lon: -122.42, views: 185 },
+            { label: 'New York, United States', countryId: 'US', lat: 40.71, lon: -74.01, views: 110 },
+            { label: 'Seattle, United States', countryId: 'US', lat: 47.61, lon: -122.33, views: 95 },
+            { label: 'Singapore', countryId: 'SG', lat: 1.35, lon: 103.82, views: 95 },
+            { label: 'London, United Kingdom', countryId: 'GB', lat: 51.51, lon: -0.13, views: 54 },
+            { label: 'Tokyo, Japan', countryId: 'JP', lat: 35.68, lon: 139.69, views: 38 },
+            { label: 'Zurich, Switzerland', countryId: 'CH', lat: 47.37, lon: 8.54, views: 27 }
+          ]
+        };
+
+        async function ensureMapRendered() {
+          if (mapLoaded) return;
+          mapLoaded = true;
+
+          let geoData = null;
+          let isSample = usingSample;
+          try {
+            const resp = await fetch('data/visitor-geo.json', { cache: 'no-store' });
+            if (resp.ok) {
+              const parsed = await resp.json();
+              if (parsed && Array.isArray(parsed.locations) && parsed.locations.length > 0) {
+                geoData = parsed;
+                isSample = false;
+              }
+            }
+          } catch (_) {}
+
+          if (!geoData && (isLocalDev || autoOpen)) {
+            geoData = SAMPLE_GEO;
+            isSample = true;
+          }
+          if (!geoData) return;
+
+          const landResp = await fetch('assets/world-land-path.json');
+          if (!landResp.ok) return;
+          const land = await landResp.json();
+
+          const svg = document.getElementById('visitor-map-svg');
+          const sub = document.getElementById('visitor-map-sub');
+          const sampleBadge = document.getElementById('visitor-map-sample');
+          const stats = document.getElementById('visitor-map-stats');
+          const countriesEl = document.getElementById('visitor-map-countries');
+          const tooltip = document.getElementById('visitor-map-tooltip');
+          const stage = document.getElementById('visitor-map-stage');
+          const ns = 'http://www.w3.org/2000/svg';
+          svg.innerHTML = '';
+
+          // Subtle cartographic graticule
+          for (const lat of [60, 30, 0, -30]) {
+            const y = (90 - lat) * 2;
+            const line = document.createElementNS(ns, 'line');
+            line.setAttribute('x1', '0');
+            line.setAttribute('x2', '720');
+            line.setAttribute('y1', String(y));
+            line.setAttribute('y2', String(y));
+            line.setAttribute('stroke', '#e1eaf4');
+            line.setAttribute('stroke-width', '0.7');
+            line.setAttribute('stroke-dasharray', lat === 0 ? 'none' : '3 3');
+            svg.appendChild(line);
+          }
+          for (const lon of [-120, -60, 0, 60, 120]) {
+            const x = (lon + 180) * 2;
+            const line = document.createElementNS(ns, 'line');
+            line.setAttribute('x1', String(x));
+            line.setAttribute('x2', String(x));
+            line.setAttribute('y1', '16');
+            line.setAttribute('y2', '304');
+            line.setAttribute('stroke', '#e5edf6');
+            line.setAttribute('stroke-width', '0.6');
+            line.setAttribute('stroke-dasharray', '3 3');
+            svg.appendChild(line);
+          }
+
+          // Continents
+          const landPath = document.createElementNS(ns, 'path');
+          landPath.setAttribute('d', land.d);
+          landPath.setAttribute('fill', '#dce5f0');
+          landPath.setAttribute('stroke', '#c2d0e0');
+          landPath.setAttribute('stroke-width', '0.55');
+          svg.appendChild(landPath);
+
+          const locs = geoData.locations || [];
+          const totalViews = Math.max(1, cachedViews || locs.reduce((s, l) => s + (l.views || 0), 0));
+          const maxLocViews = Math.max(1, ...locs.map(l => l.views || 1));
+          const markersByCountry = new Map();
+
+          for (const loc of locs) {
+            const cx = (loc.lon + 180) * 2;
+            const cy = (90 - loc.lat) * 2;
+            const ratio = Math.log1p(loc.views) / Math.log1p(maxLocViews);
+            const r = 2.6 + ratio * 4.4;
+
+            const halo = document.createElementNS(ns, 'circle');
+            halo.setAttribute('class', 'visitor-dot-halo');
+            halo.setAttribute('cx', cx.toFixed(1));
+            halo.setAttribute('cy', cy.toFixed(1));
+            halo.setAttribute('r', (r * 2.15).toFixed(1));
+            svg.appendChild(halo);
+
+            const dot = document.createElementNS(ns, 'circle');
+            dot.setAttribute('class', 'visitor-dot');
+            dot.setAttribute('cx', cx.toFixed(1));
+            dot.setAttribute('cy', cy.toFixed(1));
+            dot.setAttribute('r', r.toFixed(1));
+
+            if (loc.countryId) {
+              const arr = markersByCountry.get(loc.countryId) || [];
+              arr.push({ dot, halo });
+              markersByCountry.set(loc.countryId, arr);
+            }
+
+            dot.addEventListener('mouseenter', () => {
+              const pct = ((loc.views / totalViews) * 100).toFixed(1);
+              tooltip.innerHTML = `<strong>${loc.label}</strong> &middot; <span>${loc.views.toLocaleString('en-US')}</span> views (${pct}%)`;
+              tooltip.hidden = false;
+            });
+            dot.addEventListener('mousemove', e => {
+              const rect = stage.getBoundingClientRect();
+              tooltip.style.left = `${Math.min(rect.width - 185, Math.max(8, e.clientX - rect.left + 12))}px`;
+              tooltip.style.top = `${Math.max(8, e.clientY - rect.top - 32)}px`;
+            });
+            dot.addEventListener('mouseleave', () => {
+              tooltip.hidden = true;
+            });
+            svg.appendChild(dot);
+          }
+
+          if (sub) {
+            sub.textContent = `through ${geoData.through || cachedThrough}`;
+          }
+          if (sampleBadge) {
+            sampleBadge.hidden = !isSample;
+          }
+          if (stats) {
+            const nCountries = geoData.totalCountries || (geoData.countries || []).length;
+            stats.innerHTML = `<strong>${totalViews.toLocaleString('en-US')}</strong> views &middot; <strong>${nCountries}</strong> ${nCountries === 1 ? 'country' : 'countries'}`;
+          }
+
+          if (countriesEl) {
+            countriesEl.innerHTML = '';
+            const countries = (geoData.countries || []).slice(0, 6);
+            const topCountryViews = Math.max(1, countries[0]?.views || 1);
+            for (const c of countries) {
+              const pct = Math.round((c.views / totalViews) * 100);
+              const barPct = Math.max(5, Math.round((c.views / topCountryViews) * 100));
+              const row = document.createElement('div');
+              row.className = 'visitor-country-row';
+              row.innerHTML = `
+                <div class="visitor-country-line">
+                  <span class="visitor-country-name">${c.country}</span>
+                  <span class="visitor-country-val">${c.views.toLocaleString('en-US')} (${pct}%)</span>
+                </div>
+                <div class="visitor-bar-track"><div class="visitor-bar-fill" style="width:${barPct}%"></div></div>
+              `;
+              row.addEventListener('mouseenter', () => {
+                for (const m of markersByCountry.get(c.countryId) || []) {
+                  m.dot.classList.add('is-active');
+                  m.halo.classList.add('is-active');
+                }
+              });
+              row.addEventListener('mouseleave', () => {
+                for (const m of markersByCountry.get(c.countryId) || []) {
+                  m.dot.classList.remove('is-active');
+                  m.halo.classList.remove('is-active');
+                }
+              });
+              countriesEl.appendChild(row);
+            }
+          }
+        }
+
+        function setDrawerOpen(open) {
+          trigger.setAttribute('aria-expanded', String(open));
+          drawer.hidden = !open;
+          if (open) {
+            ensureMapRendered().then(() => {
+              drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+          }
+        }
+
+        trigger.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          setDrawerOpen(!isOpen);
+        });
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => setDrawerOpen(false));
+        }
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && !drawer.hidden) setDrawerOpen(false);
+        });
+
         fetch('data/page-views.json', { cache: 'no-store' })
-          .then(response => {
-            if (!response.ok) throw new Error('Page view data unavailable');
-            return response.json();
-          })
-          .then(({ views, through }) => {
-            if (!Number.isSafeInteger(views) || views < 1 || !/^\d{4}-\d{2}-\d{2}$/.test(through)) return;
-            const count = document.getElementById('homepage-view-count');
-            count.textContent = `${views.toLocaleString('en-US')} total page views (through ${through})`;
-            count.hidden = false;
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            if (data && Number.isSafeInteger(data.views) && data.views >= 1 && /^\d{4}-\d{2}-\d{2}$/.test(data.through)) {
+              cachedViews = data.views;
+              cachedThrough = data.through;
+              usingSample = false;
+            } else if (isLocalDev || autoOpen) {
+              cachedViews = 1284;
+              cachedThrough = '2026-12-12';
+              usingSample = true;
+            } else {
+              return;
+            }
+            numEl.textContent = cachedViews.toLocaleString('en-US');
+            trigger.hidden = false;
+            if (autoOpen) setDrawerOpen(true);
           })
           .catch(() => {});
-      }
+      })();
 
       (() => {
         const counter = document.getElementById('astra-view-count');
