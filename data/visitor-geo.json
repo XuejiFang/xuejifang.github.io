@@ -1,12 +1,12 @@
 {
-  "through": "2026-12-12",
+  "through": "2026-12-13",
   "totalCountries": 16,
   "countries": [
     {
       "countryId": "CN",
       "country": "China",
-      "views": 980,
-      "users": 873
+      "views": 984,
+      "users": 875
     },
     {
       "countryId": "US",
@@ -17,20 +17,20 @@
     {
       "countryId": "SG",
       "country": "Singapore",
-      "views": 133,
-      "users": 117
+      "views": 136,
+      "users": 118
+    },
+    {
+      "countryId": "JP",
+      "country": "Japan",
+      "views": 71,
+      "users": 30
     },
     {
       "countryId": "HK",
       "country": "Hong Kong",
       "views": 64,
       "users": 34
-    },
-    {
-      "countryId": "JP",
-      "country": "Japan",
-      "views": 63,
-      "users": 28
     },
     {
       "countryId": "TW",
@@ -117,8 +117,8 @@
       "city": "",
       "lat": 1.35,
       "lon": 103.82,
-      "views": 133,
-      "users": 117
+      "views": 136,
+      "users": 118
     },
     {
       "label": "United States",
@@ -129,6 +129,16 @@
       "lon": -95.71,
       "views": 119,
       "users": 69
+    },
+    {
+      "label": "Japan",
+      "countryId": "JP",
+      "country": "Japan",
+      "city": "",
+      "lat": 36.2,
+      "lon": 138.25,
+      "views": 71,
+      "users": 30
     },
     {
       "label": "Beijing, China",
@@ -149,16 +159,6 @@
       "lon": 114.17,
       "views": 64,
       "users": 34
-    },
-    {
-      "label": "Japan",
-      "countryId": "JP",
-      "country": "Japan",
-      "city": "",
-      "lat": 36.2,
-      "lon": 138.25,
-      "views": 63,
-      "users": 28
     },
     {
       "label": "Shanghai, China",
@@ -187,8 +187,8 @@
       "city": "Shenzhen",
       "lat": 22.54,
       "lon": 114.06,
-      "views": 34,
-      "users": 32
+      "views": 36,
+      "users": 34
     },
     {
       "label": "Guangzhou, China",
@@ -197,7 +197,7 @@
       "city": "Guangzhou",
       "lat": 23.13,
       "lon": 113.26,
-      "views": 26,
+      "views": 27,
       "users": 21
     },
     {
@@ -401,6 +401,16 @@
       "users": 6
     },
     {
+      "label": "Jinan, China",
+      "countryId": "CN",
+      "country": "China",
+      "city": "Jinan",
+      "lat": 36.65,
+      "lon": 117.12,
+      "views": 6,
+      "users": 5
+    },
+    {
       "label": "Urumqi, China",
       "countryId": "CN",
       "country": "China",
@@ -419,16 +429,6 @@
       "lon": 126.98,
       "views": 6,
       "users": 3
-    },
-    {
-      "label": "Jinan, China",
-      "countryId": "CN",
-      "country": "China",
-      "city": "Jinan",
-      "lat": 36.65,
-      "lon": 117.12,
-      "views": 5,
-      "users": 5
     },
     {
       "label": "Wuxi, China",
