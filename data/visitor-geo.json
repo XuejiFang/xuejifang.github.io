@@ -1,12 +1,12 @@
 {
-  "through": "2026-12-13",
+  "through": "2026-12-15",
   "totalCountries": 16,
   "countries": [
     {
       "countryId": "CN",
       "country": "China",
-      "views": 984,
-      "users": 875
+      "views": 991,
+      "users": 880
     },
     {
       "countryId": "US",
@@ -17,14 +17,14 @@
     {
       "countryId": "SG",
       "country": "Singapore",
-      "views": 136,
-      "users": 118
+      "views": 138,
+      "users": 119
     },
     {
       "countryId": "JP",
       "country": "Japan",
-      "views": 71,
-      "users": 30
+      "views": 75,
+      "users": 31
     },
     {
       "countryId": "HK",
@@ -107,8 +107,8 @@
       "city": "",
       "lat": 35.86,
       "lon": 104.19,
-      "views": 497,
-      "users": 451
+      "views": 498,
+      "users": 452
     },
     {
       "label": "Singapore",
@@ -117,8 +117,8 @@
       "city": "",
       "lat": 1.35,
       "lon": 103.82,
-      "views": 136,
-      "users": 118
+      "views": 138,
+      "users": 119
     },
     {
       "label": "United States",
@@ -137,8 +137,8 @@
       "city": "",
       "lat": 36.2,
       "lon": 138.25,
-      "views": 71,
-      "users": 30
+      "views": 75,
+      "users": 31
     },
     {
       "label": "Beijing, China",
@@ -187,8 +187,8 @@
       "city": "Shenzhen",
       "lat": 22.54,
       "lon": 114.06,
-      "views": 36,
-      "users": 34
+      "views": 40,
+      "users": 37
     },
     {
       "label": "Guangzhou, China",
@@ -599,6 +599,16 @@
       "lon": 113.75,
       "views": 2,
       "users": 2
+    },
+    {
+      "label": "Hefei, China",
+      "countryId": "CN",
+      "country": "China",
+      "city": "Hefei",
+      "lat": 31.82,
+      "lon": 117.23,
+      "views": 2,
+      "users": 1
     },
     {
       "label": "South Korea",
