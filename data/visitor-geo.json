@@ -1,12 +1,12 @@
 {
-  "through": "2026-12-15",
+  "through": "2026-12-16",
   "totalCountries": 16,
   "countries": [
     {
       "countryId": "CN",
       "country": "China",
-      "views": 991,
-      "users": 880
+      "views": 992,
+      "users": 881
     },
     {
       "countryId": "US",
@@ -23,8 +23,8 @@
     {
       "countryId": "JP",
       "country": "Japan",
-      "views": 75,
-      "users": 30
+      "views": 77,
+      "users": 31
     },
     {
       "countryId": "HK",
@@ -107,8 +107,8 @@
       "city": "",
       "lat": 35.86,
       "lon": 104.19,
-      "views": 498,
-      "users": 452
+      "views": 499,
+      "users": 453
     },
     {
       "label": "Singapore",
@@ -137,8 +137,8 @@
       "city": "",
       "lat": 36.2,
       "lon": 138.25,
-      "views": 75,
-      "users": 30
+      "views": 77,
+      "users": 31
     },
     {
       "label": "Beijing, China",
