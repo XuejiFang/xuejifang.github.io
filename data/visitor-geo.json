@@ -1,30 +1,30 @@
 {
-  "through": "2026-12-17",
-  "totalCountries": 16,
+  "through": "2026-12-18",
+  "totalCountries": 17,
   "countries": [
     {
       "countryId": "CN",
       "country": "China",
-      "views": 993,
-      "users": 881
+      "views": 999,
+      "users": 886
     },
     {
       "countryId": "US",
       "country": "United States",
-      "views": 167,
-      "users": 101
+      "views": 168,
+      "users": 102
     },
     {
       "countryId": "SG",
       "country": "Singapore",
-      "views": 141,
+      "views": 142,
       "users": 120
     },
     {
       "countryId": "JP",
       "country": "Japan",
       "views": 78,
-      "users": 32
+      "users": 31
     },
     {
       "countryId": "HK",
@@ -57,6 +57,12 @@
       "users": 5
     },
     {
+      "countryId": "DE",
+      "country": "Germany",
+      "views": 7,
+      "users": 6
+    },
+    {
       "countryId": "GB",
       "country": "United Kingdom",
       "views": 6,
@@ -67,12 +73,6 @@
       "country": "Thailand",
       "views": 6,
       "users": 2
-    },
-    {
-      "countryId": "DE",
-      "country": "Germany",
-      "views": 6,
-      "users": 5
     },
     {
       "countryId": "IT",
@@ -93,6 +93,12 @@
       "users": 1
     },
     {
+      "countryId": "CL",
+      "country": "Chile",
+      "views": 1,
+      "users": 1
+    },
+    {
       "countryId": "FR",
       "country": "France",
       "views": 1,
@@ -108,7 +114,7 @@
       "lat": 35.86,
       "lon": 104.19,
       "views": 499,
-      "users": 453
+      "users": 454
     },
     {
       "label": "Singapore",
@@ -117,7 +123,7 @@
       "city": "",
       "lat": 1.35,
       "lon": 103.82,
-      "views": 141,
+      "views": 142,
       "users": 120
     },
     {
@@ -127,8 +133,8 @@
       "city": "",
       "lat": 37.09,
       "lon": -95.71,
-      "views": 119,
-      "users": 69
+      "views": 120,
+      "users": 70
     },
     {
       "label": "Japan",
@@ -138,7 +144,7 @@
       "lat": 36.2,
       "lon": 138.25,
       "views": 78,
-      "users": 32
+      "users": 31
     },
     {
       "label": "Beijing, China",
@@ -177,8 +183,8 @@
       "city": "Hangzhou",
       "lat": 30.27,
       "lon": 120.15,
-      "views": 42,
-      "users": 24
+      "views": 43,
+      "users": 25
     },
     {
       "label": "Shenzhen, China",
@@ -187,8 +193,8 @@
       "city": "Shenzhen",
       "lat": 22.54,
       "lon": 114.06,
-      "views": 40,
-      "users": 37
+      "views": 41,
+      "users": 38
     },
     {
       "label": "Guangzhou, China",
@@ -197,8 +203,8 @@
       "city": "Guangzhou",
       "lat": 23.13,
       "lon": 113.26,
-      "views": 27,
-      "users": 21
+      "views": 30,
+      "users": 22
     },
     {
       "label": "Chengdu, China",
@@ -261,6 +267,16 @@
       "users": 11
     },
     {
+      "label": "Nanjing, China",
+      "countryId": "CN",
+      "country": "China",
+      "city": "Nanjing",
+      "lat": 32.06,
+      "lon": 118.8,
+      "views": 17,
+      "users": 18
+    },
+    {
       "label": "Qingdao, China",
       "countryId": "CN",
       "country": "China",
@@ -269,16 +285,6 @@
       "lon": 120.38,
       "views": 17,
       "users": 14
-    },
-    {
-      "label": "Nanjing, China",
-      "countryId": "CN",
-      "country": "China",
-      "city": "Nanjing",
-      "lat": 32.06,
-      "lon": 118.8,
-      "views": 16,
-      "users": 17
     },
     {
       "label": "Shenyang, China",
@@ -531,6 +537,16 @@
       "users": 1
     },
     {
+      "label": "Germany",
+      "countryId": "DE",
+      "country": "Germany",
+      "city": "",
+      "lat": 51.17,
+      "lon": 10.45,
+      "views": 4,
+      "users": 4
+    },
+    {
       "label": "Brisbane, Australia",
       "countryId": "AU",
       "country": "Australia",
@@ -579,16 +595,6 @@
       "lon": 9.19,
       "views": 3,
       "users": 1
-    },
-    {
-      "label": "Germany",
-      "countryId": "DE",
-      "country": "Germany",
-      "city": "",
-      "lat": 51.17,
-      "lon": 10.45,
-      "views": 3,
-      "users": 3
     },
     {
       "label": "Dongguan, China",
@@ -687,6 +693,16 @@
       "city": "",
       "lat": 56.13,
       "lon": -106.35,
+      "views": 1,
+      "users": 1
+    },
+    {
+      "label": "Chile",
+      "countryId": "CL",
+      "country": "Chile",
+      "city": "",
+      "lat": -35.68,
+      "lon": -71.54,
       "views": 1,
       "users": 1
     },
